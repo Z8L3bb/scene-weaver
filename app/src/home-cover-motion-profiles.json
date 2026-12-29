@@ -1,0 +1,162 @@
+{
+  "/jobs/chat-20378a8d512b/versions/v-cd8473eb5aa84e79/assets/image.png": {
+    "name": "grassland",
+    "planKey": "ca52e7f9cd6d23c077613d5c8a9e0840e8d1455bfabe8676a18ae438fd16b4b2",
+    "effects": [
+      {
+        "kind": "foliage",
+        "target": "前景草甸与低矮灌木",
+        "reason": "标题'风吹草低'直接点题，让画面最下方的草地产生轻微且自然的摆动，最能体现风的动感，且不会影响远处的牛羊和雪山。",
+        "required_asset": "foreground_layer",
+        "strength": 0.3,
+        "period_seconds": 22
+      },
+      {
+        "kind": "water",
+        "target": "中景蜿蜒的河流表面",
+        "reason": "草原上的河流是重要的视觉焦点，极缓慢的波纹流动可以增强画面的静谧感，让视线自然延伸向远处的雪山。",
+        "required_asset": "water_mask",
+        "strength": 0.15,
+        "period_seconds": 28
+      }
+    ]
+  },
+  "/jobs/chat-761361ade6dc/versions/v-881523baf4264548/assets/image.png": {
+    "name": "peach",
+    "planKey": "34c9ed3afb3baa9324f7e6e241f183f3642c2b44ef23b52db6e60fb1ce78d08a",
+    "effects": [
+      {
+        "kind": "water",
+        "target": "书中右半部分的溪流水面与石下浅流区域",
+        "reason": "源图与书景中溪流是最明确的动态来源，轻动水波可体现“沿溪入境”，且不会与桥、石、花等主体冲突。",
+        "required_asset": "water_mask",
+        "strength": 0.25,
+        "period_seconds": 18
+      },
+      {
+        "kind": "mist",
+        "target": "书中背景远山与村落之间的云雾层",
+        "reason": "原图有山间薄雾，使用低强度雾层轻移可增强空间纵深，同时保持近景建筑、石桥和花枝稳定。",
+        "required_asset": "mist_layer",
+        "strength": 0.18,
+        "period_seconds": 24
+      }
+    ]
+  },
+  "/jobs/chat-e2bae1f9708e/versions/v-c8472d7658864ff2/assets/image.png": {
+    "name": "village",
+    "planKey": "e6fba9a6dfe000b37d0ed2d1953cb2b6cf411848d46e2e8f20ef9db2b13d4e27",
+    "effects": [
+      {
+        "kind": "water",
+        "target": "中景溪流",
+        "reason": "画面左侧有一条蜿蜒的溪水，微弱的波光流动能够增强春日的宁静感，且不破坏整体构图。",
+        "required_asset": "water_mask",
+        "strength": 0.2,
+        "period_seconds": 24
+      },
+      {
+        "kind": "mist",
+        "target": "远山与村庄之间的层峦",
+        "reason": "原图背景有山间微白雾，增加雾气极其缓慢的横向呼吸（微位移）可赋予画面纵深感和晨间的空气感。",
+        "required_asset": "mist_layer",
+        "strength": 0.15,
+        "period_seconds": 30
+      }
+    ]
+  },
+  "/jobs/chat-aee10126b55f/versions/v-d278f18811cc4e08/assets/image.png": {
+    "name": "autumn",
+    "planKey": "cef50aabcc8326d6738ae320dcf53ad863688d7c3f2d73a82d561f4c5175b55b",
+    "effects": [
+      {
+        "kind": "water",
+        "target": "右侧书内画面下方及中部的清澈溪流水面区域",
+        "reason": "源图与封面中溪流占据视觉引导线，诗题“清泉石上流”提示了水流动性的必要性；细微的水面波纹变化能打破静态画面的僵死感，且动作幅度小，不喧宾夺主。",
+        "required_asset": "water_mask",
+        "strength": 0.25,
+        "period_seconds": 12
+      },
+      {
+        "kind": "mist",
+        "target": "右侧书内画面远山层叠处的云雾带",
+        "reason": "山间暮霭是秋日黄昏（秋暝）的重要氛围元素，远山间雾气的缓慢水平飘移能增强景深与时间的流逝感，与前松后水的静止（相对水面的动）形成虚实对比。",
+        "required_asset": "mist_layer",
+        "strength": 0.15,
+        "period_seconds": 24
+      }
+    ]
+  },
+  "/jobs/chat-a0900cb9c1ed/versions/v-0dbca793291a452f/assets/image.png": {
+    "name": "snow",
+    "planKey": "2eaae1f29345fcb7d3d5660b12281026a2ca19eb0bda075b420e4deb6f47c2ea",
+    "effects": [
+      {
+        "kind": "mist",
+        "target": "右侧书景中的山峦与湖面的雾层",
+        "reason": "源图中雾是主要气氛元素，缓慢的雾气移动最能体现'寒江'的静谧，且不会干扰人物与船只的稳定构图",
+        "required_asset": "mist_layer",
+        "strength": 0.15,
+        "period_seconds": 24
+      }
+    ]
+  },
+  "/jobs/chat-c3dcf51c1388/versions/v-18bf2926a2994701/assets/image.png": {
+    "name": "bamboo",
+    "planKey": "e82cc32ba26adb3361f7be8c16c38f11893f8dedc6243eca500e9811a6002f75",
+    "effects": [
+      {
+        "kind": "water",
+        "target": "书中右侧的青绿色潭水及清晰可见的水下石块区域",
+        "reason": "画面核心为清澈见底的潭水，微弱的波光影荡能生动表现“下见小潭”与“水清”的特质，且不影响石头与岸边的稳定性。",
+        "required_asset": "water_mask",
+        "strength": 0.2,
+        "period_seconds": 24
+      }
+    ]
+  },
+  "/jobs/chat-1d4c1abd6373/versions/v-d72bbe0a69c54c29/assets/image.png": {
+    "name": "garden",
+    "planKey": "854c12a089d4f3dd904fc4f1ee1d479fdcaf54f7b0e22dd9fff2546e8e8ed5c8",
+    "effects": [
+      {
+        "kind": "water",
+        "target": "书景封面右侧画面底部的园林水池",
+        "reason": "水面静波能呼应“一语成景”的宁静感，且不与左侧文字区域的静态雾感产生冲突。",
+        "required_asset": "water_mask",
+        "strength": 0.15,
+        "period_seconds": 20
+      },
+      {
+        "kind": "depth",
+        "target": "书景封面右侧画面背景深处的亭台楼阁与山林",
+        "reason": "适度的背景景深虚化可以增强层次感，同时引导视觉焦点留白区域向书中延伸，但不增加额外的前景动态。",
+        "required_asset": "depth_map",
+        "strength": 0.25,
+        "period_seconds": 25
+      }
+    ]
+  },
+  "/jobs/chat-c9ac95b33b61/versions/v-3bc9a1f9c8174e1b/assets/image.png": {
+    "name": "lotus",
+    "planKey": "8dff84ca0082273d6bf05e1f821039c5ebf5ca171427f167dfa1ac915cd1934f",
+    "effects": [
+      {
+        "kind": "water",
+        "target": "画面中部偏下的开阔水面区域（莲花倒影下方）",
+        "reason": "原图中夕阳（或朝阳）的水光倒影清晰，轻微的横向水波能体现“水波荡漾”的生机，且不改变构图。",
+        "required_asset": "water_mask",
+        "strength": 0.25,
+        "period_seconds": 12
+      },
+      {
+        "kind": "foliage",
+        "target": "右侧与下方的巨大荷叶边缘及细茎",
+        "reason": "对应“莲叶”的主题，让荷叶尖端做极微小的位移，模拟晨风拂过，赋予静态照片“活”的感觉。",
+        "required_asset": "foreground_layer",
+        "strength": 0.15,
+        "period_seconds": 8
+      }
+    ]
+  }
+}

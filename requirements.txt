@@ -1,0 +1,15 @@
+# Core CPU-only Web API & Task Queue runtime dependencies (Python 3.11+)
+# Suitable for both local servers and CPU-only cloud showcase deployments.
+fastapi>=0.115.0
+uvicorn>=0.30.0
+pydantic>=2.0.0
+numpy>=1.26.0
+Pillow>=10.0.0
+
+# Needed only if using local FLUX/SDXL tokenizer budget checks during prompt compilation:
+transformers>=4.45.0
+huggingface-hub>=0.25.0
+
+# Note: Local GPU model inference uses isolated environments:
+#   - FLUX.2 Klein 4B & FLUX.1 Fill-dev: .envs/flux (PyTorch CUDA + diffusers + accelerate + bitsandbytes)
+#   - Apple ML-SHARP (3DGS): .envs/sharp (see https://github.com/apple/ml-sharp)

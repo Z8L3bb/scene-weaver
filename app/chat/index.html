@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="education">
+<head>
+  <script>
+    // Stay available even when the application module cannot be downloaded.
+    (() => {
+      function recover() {
+        if (!document.body) { document.addEventListener('DOMContentLoaded', recover, { once: true }); return; }
+        if (document.getElementById('page-load-recovery')) return;
+        const dialog = document.createElement('dialog');
+        dialog.id = 'page-load-recovery'; dialog.setAttribute('aria-labelledby', 'page-load-recovery-title');
+        dialog.style.cssText = 'box-sizing:border-box;width:min(420px,calc(100vw - 40px));padding:28px;border:1px solid #b6c4b9;border-radius:12px;background:#f7f6f1;color:#25392e;font:16px/1.7 system-ui';
+        const title = document.createElement('h2'); title.id = 'page-load-recovery-title'; title.textContent = '页面加载中断'; title.style.cssText = 'margin:0 0 12px;font-size:22px';
+        const text = document.createElement('p'); text.textContent = '部分页面内容暂时没能加载。作品仍保留，重新加载后可继续。'; text.style.margin = '0 0 20px';
+        const retry = document.createElement('button'); retry.textContent = '重新加载'; retry.type = 'button';
+        retry.style.cssText = 'min-height:44px;padding:8px 20px;border:0;border-radius:6px;background:#215c47;color:white;font:inherit;cursor:pointer';
+        retry.onclick = () => location.reload(); dialog.oncancel = event => event.preventDefault();
+        dialog.append(title, text, retry); document.body.append(dialog); dialog.showModal(); retry.focus();
+      }
+      window.addEventListener('error', event => {
+        if (event.target instanceof HTMLScriptElement && event.target.type === 'module') recover();
+      }, true);
+      window.addEventListener('vite:preloadError', recover);
+    })();
+  </script>
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f6f1" />
+  <link rel="icon" type="image/svg+xml" href="/src/assets/scene-weaver-mark.svg" />
+  <title>一语成景 · 让文字成为可走进的风景</title>
+  <script>
+    const introParams = new URLSearchParams(location.search);
+    if (introParams.get('intro') !== '0' && (!introParams.has('job') || introParams.get('intro') === '1')) document.documentElement.classList.add('intro-active');
+    if (!introParams.has('job') && introParams.get('workspace') !== '1') document.documentElement.classList.add('spaces-mode');
+  </script>
+  <link rel="stylesheet" href="/src/workbench.css" />
+  <link rel="stylesheet" href="/src/showroom.css" />
+  <link rel="stylesheet" href="/src/spaces.css" />
+  <link rel="stylesheet" href="/src/intro.css" />
+  <link rel="stylesheet" href="/src/generation-settings.css" />
+  <link rel="stylesheet" href="/src/apple-panels.css" />
+  <link rel="stylesheet" href="/src/immersive-workspace.css" />
+  <link rel="stylesheet" href="/src/education.css" />
+  <link rel="stylesheet" href="/src/brand.css" />
+</head>
+<body>
+<section id="site-intro" class="site-intro" data-presentation="literary" role="dialog" aria-modal="true" aria-labelledby="intro-title" aria-describedby="intro-hint">
+  <img class="literary-hero" src="/src/assets/literary-hero-neutral-pages.png" alt="翻开的书页上，桃林、溪流与山间村落展开成立体风景" />
+  <canvas id="intro-canvas" aria-hidden="true"></canvas>
+  <div class="intro-atmosphere" aria-hidden="true"></div>
+  <img class="intro-fallback" src="/src/assets/scene-weaver-mark-inverse.svg" alt="" aria-hidden="true" />
+  <div class="intro-brand intro-brand-lockup"><img class="intro-brand-mark" src="/src/assets/scene-weaver-mark.svg" alt="" /><span class="intro-brand-name">一语成景<small>Scene Weaver</small></span></div>
+  <div class="intro-copy"><h1 id="intro-title">让文字，<br />成为眼前的世界。</h1><p>把课文里的风景<br />变成可以走进、自由探索的空间。</p><button class="intro-enter" type="button">走进课文世界 <span aria-hidden="true">→</span></button></div>
+  <p id="intro-hint" class="intro-hint">阅读 · 想象 · 探索<span class="intro-key-hint">按 Enter 或点击进入</span></p>
+</section>
+<section id="spaces-preview" hidden aria-label="空间预览">
+  <canvas id="spaces-cloud-canvas" aria-hidden="true"></canvas>
+  <header class="spaces-header"><a class="spaces-brand" href="/chat?intro=1"><img src="/src/assets/scene-weaver-mark.svg" alt="" /><span>一语成景<small>让文字，成为可走进的风景</small></span></a><div class="spaces-header-actions"><a class="spaces-library-link" href="/chat?intro=0&amp;workspace=1&amp;library=1"><svg class="spaces-action-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7V5.5A1.5 1.5 0 0 1 4.5 4H9l2 3h8.5A1.5 1.5 0 0 1 21 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5V7Z"/></svg><span>项目库</span></a><label class="spaces-search"><svg class="spaces-action-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg><span class="sr-only">搜索作品</span><input id="spaces-search" type="search" placeholder="搜索作品" autocomplete="off" /></label></div></header>
+  <main class="spaces-content"><div class="spaces-introduction"><span class="spaces-eyebrow">A COLLECTION OF YOUR IMAGINATION</span><h1 id="spaces-title" tabindex="-1">让想象，停留片刻。</h1><p>选择一个空间，继续你的创作。</p></div><p id="spaces-notice" role="status">正在寻找你的空间…</p><div id="spaces-empty" hidden><img src="/src/assets/scene-weaver-mark.svg" alt="" /><h2>从一句话，开始创作。</h2><p>这里还没有展示作品。先把你想象中的风景变成一个场景。</p><a href="/chat?intro=0&amp;workspace=1">开始创作 ↗</a></div><div id="spaces-exhibition" hidden><div id="spaces-track" aria-label="3D 粒子作品轮播" aria-roledescription="空间轮播" tabindex="0"></div><nav class="spaces-navigation" aria-label="切换预览"><button id="spaces-prev" aria-label="上一个空间">←</button><span id="spaces-position" class="sr-only" aria-live="polite"></span><button id="spaces-delete" aria-label="删除中央作品，可撤销" disabled><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3v5m0 16v5M3 16h5m16 0h5M6.8 6.8l3.6 3.6m11.2 11.2 3.6 3.6M6.8 25.2l3.6-3.6m11.2-11.2 3.6-3.6"/><path d="m16 10 2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></svg><span class="delete-label">删除作品</span></button><button id="spaces-play" aria-label="暂停轮播" aria-pressed="false">Ⅱ</button><button id="spaces-next" aria-label="下一个空间">→</button></nav></div></main>
+  <div id="spaces-undo" aria-label="最近删除的作品" hidden></div>
+  <footer class="spaces-footer"><a class="spaces-create" href="/chat?intro=0&amp;create=1" aria-haspopup="dialog" aria-controls="assistant"><img src="/src/assets/scene-weaver-mark-inverse.svg" alt="" /><span>与成景助手创造场景</span><span aria-hidden="true">↗</span></a><span id="spaces-count" class="sr-only"></span></footer>
+</section>
+<div id="app" data-left-open="false" data-right-open="false" data-layout="showroom">
+  <header id="topbar">
+    <a class="brand" href="/chat?intro=0" aria-label="返回空间预览"><img class="brand-mark" src="/src/assets/scene-weaver-mark.svg" alt="" /><span>一语成景<small>← 返回作品</small></span></a>
+    <div class="project-heading"><span class="eyebrow">当前项目</span><button id="btn-project-name" title="修改项目名称"><span id="project-title">正在打开项目…</span><span class="edit-icon" aria-hidden="true">↗</span></button></div>
+    <div class="top-actions"><span id="project-status" class="status-pill" role="status">正在连接</span><button id="toggle-projects" class="quiet" aria-controls="sidebar" aria-expanded="false">项目库</button><button id="toggle-tools" class="quiet" popovertarget="workbench-tools" aria-label="作品工具" aria-controls="workbench-tools" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg><span>作品工具</span></button></div>
+  </header>
+  <button id="panel-backdrop" aria-label="关闭侧栏" hidden></button>
+  <aside id="sidebar" role="dialog" aria-modal="true" aria-labelledby="library-title">
+    <div class="library-heading"><div><h2 id="library-title">项目库</h2><span id="project-count" class="muted"></span></div><button id="close-projects" class="quiet icon-button" aria-label="关闭项目库"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="library-toolbar"><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span class="sr-only">搜索项目</span><input id="project-search" type="search" placeholder="搜索项目" autocomplete="off" /></label><button id="btn-new" class="primary new-project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>新建</button></div>
+    <div class="library-manage"><label><input id="project-favorites-only" type="checkbox">仅收藏</label><button id="project-order-toggle" class="quiet" aria-pressed="false">首页排序</button><button id="project-batch-toggle" class="quiet">批量管理</button></div>
+    <p class="library-help">收藏且已完成 3D 的作品会展示在首页。</p>
+    <div id="project-batch-bar" class="library-batch" hidden><button id="project-select-all" class="quiet">全选当前列表</button><span id="project-selected-count" role="status"></span><button id="project-batch-favorite" class="quiet">收藏</button><button id="project-batch-unfavorite" class="quiet">取消收藏</button><button id="project-batch-delete" class="danger">移入回收站</button></div>
+    <p id="library-notice" role="status" hidden></p>
+    <div id="project-list" aria-live="polite"><p class="muted">正在读取项目…</p></div>
+    <div class="library-footer"><details id="trash-panel"><summary>回收站<span id="trash-count"></span></summary><div class="library-manage"><button id="trash-batch-toggle" class="quiet">批量管理</button></div><div id="trash-batch-bar" class="library-batch" hidden><button id="trash-select-all" class="quiet">全选</button><span id="trash-selected-count" role="status"></span><button id="trash-batch-restore" class="quiet">恢复所选</button><button id="trash-batch-purge" class="danger">永久删除所选</button></div><div id="trash-list"></div></details><div class="library-footer-note"><span class="muted">删除后可在回收站恢复</span><button id="btn-settings" class="quiet">连接设置</button></div></div>
+  </aside>
+  <main id="workspace" aria-label="结果画布">
+    <div class="showroom-aura" aria-hidden="true"></div>
+    <div class="workspace-toolbar"><div class="view-tabs" role="tablist" aria-label="结果视图"><button id="tab-image" role="tab" data-mode="image" aria-selected="false">图片</button><button id="tab-scene" role="tab" data-mode="scene" aria-selected="false">3D 场景</button></div><button id="btn-fullscreen" class="quiet" title="全屏查看" aria-label="全屏查看"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button></div>
+    <div id="result-notice" class="result-notice" hidden></div>
+    <div id="result-surface" data-mode="image">
+      <div id="scene-surface" aria-label="3D 场景画布" class="scene-layer" hidden></div>
+      <img id="result-image" alt="所选版本的图片" hidden />
+      <div id="generation-surface" hidden aria-label="场景生成等待动画">
+        <div id="generation-canvas"></div>
+        <div class="generation-heading"><span id="generation-title">从画面，走进空间</span><small id="generation-provenance">生成中 · 流程示意</small></div>
+        <div id="generation-progress" role="progressbar" aria-label="重建阶段进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="generation-progress-label">等待执行</span><i aria-hidden="true"></i></div>
+        <div class="generation-caption"><span><i class="generation-dot" aria-hidden="true"></i><span id="generation-description" role="status">一张图片，开始获得深度</span></span><button id="btn-skip-generation" class="glass">隐藏动画</button></div>
+        <div id="generation-steps" aria-label="动画呈现阶段，与任务进度独立"><span class="active" aria-current="step">01 图像输入</span><span>02 空间推演</span><span>03 高斯构建</span><span>04 场景显现</span></div>
+      </div>
+      <div id="canvas-empty"><img class="empty-mark" src="/src/assets/scene-weaver-mark.svg" alt="" /><span class="eyebrow">让想象拥有空间</span><h2>把文字里的风景，带到眼前。</h2><p>贴入一段课文，或说说你心中的画面。<br />从图片开始，让想象拥有空间。</p><button id="btn-start" class="quiet">开始描述 →</button></div>
+      <div id="canvas-loading" role="status" hidden><span class="spin"></span><span id="canvas-loading-text">正在读取结果…</span></div>
+      <div id="canvas-error" role="alert" hidden><strong id="canvas-error-title">结果加载失败</strong><p id="canvas-error-text"></p><button id="btn-reload-result">重新加载结果</button></div>
+    </div>
+    <section id="workbench-tools" popover aria-labelledby="tools-title">
+      <div class="tools-heading"><h2 id="tools-title">作品工具</h2><button id="close-tools" class="quiet" popovertarget="workbench-tools" popovertargetaction="hide" aria-label="关闭作品工具"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <div class="tools-body">
+        <div class="result-heading"><span id="result-kind" class="eyebrow">开始创作</span><h1 id="result-title">从一个想法开始</h1></div>
+        <button id="btn-clone-project" class="tool-entry" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M15 8V4H4v11h4"/></svg><span>复制后创作</span><span class="tool-entry-arrow" aria-hidden="true">↗</span></button>
+        <div id="scene-controls" hidden>
+          <div class="scene-buttons"><button id="btn-reset" class="glass tool-quick-action"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.5 7M4 4v6h6"/></svg><span data-button-label>重置视角</span></button><button id="btn-preview" class="glass tool-quick-action" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7z"/></svg><span data-button-label>智能浏览</span></button></div>
+          <details class="tools-fold"><summary>更多浏览设置</summary><div class="tools-fold-body"><label class="glass">观察方式<select id="navigation" title="切换观察方式会回到原始视角"><option value="orbit">环绕观察</option><option value="look">原地转头</option></select></label><p>切换观察方式会重置视角。</p><label class="glass">画面精度<select id="resolution"><option value="2" selected>细腻 · 200%</option><option value="1.5">清晰 · 150%</option><option value="1">标准 · 100%</option><option value="0.75">流畅 · 75%</option><option value="0.5">轻量 · 50%</option></select></label><button id="btn-reveal" class="tool-entry" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h11a5 5 0 0 1 0 10H8M5 3v8l-4-4z"/></svg><span data-button-label>回放生成过程</span><span class="tool-entry-arrow" aria-hidden="true">↗</span></button></div></details>
+        </div>
+        <button id="btn-save-frame" class="tool-entry" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="4"/></svg><span>保存当前画面</span><small>PNG</small></button>
+        <button id="btn-open-expansion" class="tool-entry" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h8v14H8zM5 8l-3 4 3 4m14-8 3 4-3 4"/></svg><span>扩展画面</span></button><p id="tools-feedback" role="status" hidden></p>
+        <details id="version-history" class="tools-fold"><summary>历史版本</summary><p>点击版本仅查看，不会改变首页展示。</p><select id="version-select" hidden aria-label="查看历史版本"><option value="">尚无生成结果</option></select><div id="version-list"></div><p id="version-context"></p><button id="btn-use-version" class="quiet" hidden>使用此版本</button><button id="btn-current-version" class="quiet" hidden>返回当前版本</button></details>
+        <div class="result-actions"><div class="action-buttons"><a id="download-result" class="tool-entry" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 17v4h14v-4"/></svg><span data-button-label>下载作品</span><span class="tool-entry-arrow" aria-hidden="true">↓</span></a></div><div class="result-context"><span id="draft-notice" hidden>想法有更新，尚未应用到结果</span><details id="creation-tools" class="tools-fold"><summary>继续创作</summary><div class="tools-fold-body"><button id="btn-regenerate" class="tool-entry" data-generates hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 3 1.8 5.2L21 10l-5.2 1.8L14 17l-1.8-5.2L7 10l5.2-1.8zM5 15v6m-3-3h6"/></svg><span>再生成一张</span><span class="tool-entry-arrow" aria-hidden="true">↗</span></button><button id="btn-generation-settings" class="quiet" disabled>下一张图片的设置</button><button id="btn-select-source" class="quiet" data-generates hidden>设为重建图片</button><details id="image-parameters" hidden><summary>此图生成信息</summary><span id="image-parameter-text"></span><button id="btn-reuse-generation" class="quiet">复用此图设置</button></details></div></details><details class="result-details tools-fold"><summary>作品信息</summary><div class="tools-fold-body"><span id="result-meta">图片与 3D 会显示在这里</span><span id="canvas-caption" hidden></span><span id="render-size" title="实际绘制像素"></span><button id="btn-view-source" class="quiet" hidden>查看该场景的重建图片</button><a id="independent-viewer" class="quiet" target="_blank" rel="noopener">独立窗口 ↗</a></div></details><details class="scene-instructions tools-fold"><summary>如何探索场景</summary><p class="desktop-scene-help">拖动观察，右键平移，滚轮前后移动。Shift＋滚轮缩放。点击画布后，WASD 移动，QE 升降。</p><p class="touch-scene-help">单指拖动观察方向。点击“智能浏览”自动游览；拖动画面即可接管，迷失方向时点击“重置视角”。</p><p>源图外的区域可能缺失。</p></details></div></div>
+      </div>
+      <div class="tools-footer"><button id="toggle-assistant" class="quiet" aria-controls="assistant" aria-expanded="false"><span>与成景助手继续创作</span><span aria-hidden="true">↗</span></button></div>
+    </section>
+    <div class="workspace-next"><button id="btn-primary" class="primary" data-generates disabled>生成图片</button></div>
+    <footer id="task-strip" aria-live="polite"><span id="task-dot" class="task-dot"></span><span id="task-text">准备好后，开始生成第一张图片</span><button id="btn-retry" class="quiet" data-generates hidden>从失败步骤重试</button><button id="btn-error-details" class="quiet" hidden>查看详情</button></footer>
+  </main>
+  <button id="conversation-dock" aria-haspopup="dialog" aria-controls="assistant" aria-expanded="false"><img src="/src/assets/scene-weaver-mark.svg" alt="" /><span><strong>与成景助手继续创作</strong><small id="dock-context" class="sr-only">从一句描述开始，创造你的下一处空间</small></span><span class="dock-open" aria-hidden="true">↗</span></button>
+</div>
+<dialog id="image-creation" tabindex="-1" aria-labelledby="image-creation-message" aria-describedby="image-creation-detail">
+  <canvas id="image-handoff-canvas" aria-hidden="true"></canvas>
+  <div id="image-creation-stage"><canvas id="image-creation-visual" role="img" aria-label="本次关键词化成噪声，并逐步生成图片"></canvas></div>
+  <button id="image-creation-hide" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>隐藏动画</button>
+  <div class="image-creation-status"><p id="image-creation-message">正在凝聚你的想象</p><small id="image-creation-detail">整理本次画面要素</small><span id="image-creation-count" hidden></span></div>
+  <div id="image-creation-error" hidden><p id="image-creation-error-text"></p><button id="image-creation-return" type="button">返回对话</button></div>
+</dialog>
+<div id="assistant-host" data-layout="showroom">
+  <dialog id="assistant" aria-labelledby="assistant-title">
+    <div class="assistant-heading"><div class="assistant-bar"><div class="assistant-identity"><span class="assistant-app-icon"><img class="assistant-mark" src="/src/assets/scene-weaver-mark.svg" alt="" /></span><div><h2 id="assistant-title">成景助手</h2></div></div><div class="assistant-window-actions"><button id="assistant-new" class="quiet" aria-label="新建创作，保留当前项目"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>新建</span></button><button id="assistant-close" class="quiet" aria-label="收起成景助手对话" title="收起对话"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button></div></div><div class="assistant-project-line"><button id="assistant-name-toggle" class="assistant-name" aria-label="编辑项目名称"><span class="assistant-project-label">当前作品</span><span id="assistant-project"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M5 19l4-1L19 8a2.8 2.8 0 0 0-4-4L5 14z"/></svg></button><input id="assistant-name-input" maxlength="80" aria-label="项目名称，Enter 保存，Esc 取消" hidden /></div><span id="agent-status" class="muted" hidden></span><span id="assistant-name-error" role="alert" hidden></span></div>
+    <div id="chat-scroll"><div id="chat" role="log" aria-label="对话记录"></div><section id="creative-panel" hidden aria-labelledby="design-question"><h3 id="design-question"></h3><div id="design-options" role="group" aria-labelledby="design-question"></div></section></div>
+    <div id="composer" data-mode="initial"><label class="sr-only" for="msg-input">向成景助手描述场景</label><div class="composer-box"><textarea id="msg-input" rows="2" placeholder="贴入一段课文，或描述你想探索的场景…"></textarea><button id="btn-send" title="发送消息" aria-label="发送消息"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-5 5 5-5 5 5"/></svg></button></div><div class="composer-settings"><button id="btn-creative-settings" class="generation-settings-trigger" aria-haspopup="dialog" aria-controls="generation-dialog">生成设置 · 标准 · 横向 · 随机</button><small>从文字出发，让想象成景</small></div><div class="creative-actions" hidden><button id="btn-adopt" class="quiet">采用建议</button><button id="btn-direct" class="primary" data-generates>直接生成</button></div></div>
+    <div id="assistant-generation" role="status" hidden><span id="assistant-generation-text"></span><button id="assistant-retry" class="quiet" hidden>重新生成</button></div>
+  </dialog>
+</div>
+<dialog id="generation-dialog" aria-labelledby="generation-title-settings">
+<form method="dialog" class="dialog-heading"><h2 id="generation-title-settings">下一张图片的设置</h2><button class="quiet" aria-label="关闭生成设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+<p class="settings-intro">设置用于下一次生成，当前图片与 3D 保持不变。</p>
+<div class="generation-layout"><div class="generation-fields">
+<fieldset><legend>新图片的构图范围</legend><div class="generation-options aspect-purpose-options" data-generation-field="aspect"><button type="button" data-value="landscape" aria-pressed="true">横向 4:3 <small>村落、庭院 · 默认</small></button><button type="button" data-value="broad" aria-pressed="false">宽景 3:2 <small>河流、草原、街巷</small></button><button type="button" data-value="square" aria-pressed="false">方形 1:1 <small>小潭、窗景、主体</small></button></div><details id="more-aspects"><summary>更多画幅</summary><div class="generation-options" data-generation-field="aspect"><button type="button" data-value="wide" aria-pressed="false">宽屏 16:9 <small>需要宽屏构图时使用</small></button></div></details><small id="generation-aspect-help" class="generation-help"></small><p class="aspect-explanation">画幅决定新图构图；想保留已有画面并增加两侧内容，请使用“扩展当前图片”。</p></fieldset>
+<fieldset><legend>生成档位</legend><div class="generation-options" data-generation-field="preset"><button type="button" data-value="quick" aria-pressed="false">快速 <small>先看构图</small></button><button type="button" data-value="standard" aria-pressed="true">标准 <small>日常创作</small></button><button type="button" data-value="detailed" aria-pressed="false">细致 <small>更多采样</small></button></div><small id="generation-preset-help" class="generation-help"></small></fieldset>
+<fieldset><legend>结果变化</legend><div class="generation-options" data-generation-field="seed_mode"><button type="button" data-value="random" aria-pressed="true">探索新画面</button><button type="button" data-value="fixed" aria-pressed="false">固定随机种子</button></div><small id="generation-seed-help" class="generation-help"></small></fieldset>
+</div><figure class="generation-example"><div class="generation-example-heading">实际生成样例 <small id="generation-preview-source"></small></div><div class="generation-example-frame"><div id="generation-frame"><img id="generation-scene-reference" alt="溪流、石桥与村落：当前设置对应的实际生成样例" /></div></div><p id="generation-preview-label"></p><div class="example-actions"><button id="btn-example-zoom" type="button" aria-pressed="false">局部放大</button><button id="btn-example-variation" type="button">换个随机样例</button></div><p id="example-loading" role="status" hidden></p><figcaption>同一描述的真实生成对比，仅供参考；你的课文将重新构图。更多采样不保证细节更好。</figcaption><p id="generation-summary" role="status"></p></figure></div>
+<div class="generation-footer"><small>选择后自动保存，仅影响后续新图。</small><button id="btn-generation-done" type="button">完成设置</button></div></dialog>
+<dialog id="expansion-dialog" aria-labelledby="expansion-title"><form method="dialog" class="dialog-heading"><h2 id="expansion-title">扩展当前图片</h2><button class="quiet" aria-label="关闭扩图">关闭</button></form><p class="settings-intro">以当前原图为基础，向左右补充画面。</p><figure class="expansion-preview"><div id="expansion-frame"><span class="expansion-side">新增区域</span><img id="expansion-preview-image" alt="本次扩图所用原图" /><span class="expansion-side">新增区域</span></div><figcaption>范围示意 · 两侧内容将在开始扩图后生成</figcaption></figure><section id="image-expansion" class="image-expansion"><input id="expand-enabled" type="checkbox" hidden /><div id="expansion-options"><label for="expansion-percent">每侧扩展 <output id="expansion-value">15%</output></label><input id="expansion-percent" type="range" min="5" max="30" step="1" value="15" /><p id="expansion-size"></p><p class="expansion-hint">生成新的扩图版本，原图保留。完成后先查看图片，再确认生成新 3D。</p><button id="btn-expand-image" type="button" class="quiet" data-generates>开始扩图</button></div></section></dialog>
+
+<dialog id="settings-dialog" aria-labelledby="settings-title"><form method="dialog" class="dialog-heading"><h2 id="settings-title">项目与连接设置</h2><button class="quiet" aria-label="关闭设置">×</button></form><div class="settings-fields"><label>项目名称<input id="project-name" maxlength="80" placeholder="未命名项目" /></label><div class="row"><button id="btn-rename">保存名称</button><button id="btn-delete" class="danger">删除项目</button></div><p id="project-detail" class="muted"></p><hr /><details><summary>连接与项目 ID</summary><div class="settings-fields"><label>API 地址<input id="api-base" type="url" /></label><label>项目 ID<input id="job-id" placeholder="输入项目 ID" /></label><label>已有项目<select id="recent-jobs"><option value="">选择项目…</option></select></label><button id="btn-open">打开项目</button></div></details></div></dialog>
+<dialog id="project-action-dialog" aria-labelledby="project-action-title" aria-describedby="project-action-description"><div class="dialog-heading"><h2 id="project-action-title">删除项目</h2><button id="project-action-close" class="quiet" aria-label="取消操作">×</button></div><p id="project-action-description" class="muted"></p><p id="project-action-error" role="alert" hidden></p><div class="row project-action-buttons"><button id="project-action-cancel" class="quiet" autofocus>取消</button><button id="project-action-confirm" class="danger">删除项目</button></div></dialog>
+<dialog id="project-edit-dialog" aria-labelledby="project-edit-title"><form id="project-edit-form"><div class="dialog-heading"><h2 id="project-edit-title">重命名项目</h2><button id="project-edit-close" type="button" class="quiet icon-button" aria-label="取消重命名"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><label class="project-edit-field" for="project-edit-name">项目名称</label><input id="project-edit-name" maxlength="80" autocomplete="off" placeholder="为这个空间起个名字" autofocus /><p id="project-edit-error" role="alert" hidden></p><div class="project-edit-actions"><button id="project-edit-cancel" type="button" class="quiet">取消</button><button id="project-edit-save" type="submit" class="primary">保存名称</button></div></form></dialog>
+<dialog id="error-dialog" aria-labelledby="error-title"><form method="dialog" class="dialog-heading"><h2 id="error-title">执行详情</h2><button class="quiet" aria-label="关闭详情">×</button></form><pre id="error-details"></pre></dialog>
+<script type="module" src="/src/entry.js"></script>
+</body>
+</html>

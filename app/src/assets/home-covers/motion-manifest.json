@@ -1,0 +1,138 @@
+[
+  {
+    "name": "grassland",
+    "source_url": "/jobs/chat-20378a8d512b/versions/v-cd8473eb5aa84e79/assets/image.png",
+    "model_plan_key": "ca52e7f9cd6d23c077613d5c8a9e0840e8d1455bfabe8676a18ae438fd16b4b2",
+    "poster": "grassland.png",
+    "poster_sha256": "72ed7abc379f75f424af0525abd7e2ce954b7260605408791d9f6c98039beebc",
+    "control": "grassland-motion-map.png",
+    "control_sha256": "6815e3ac139eb3015cfb97bf14043550930a385c621b3ad8e82f76fbb46c9e38",
+    "status": "bundled",
+    "generation": "manually reviewed built-in image_gen assets, not backend auto generation",
+    "effects": [
+      "foliage",
+      "water"
+    ],
+    "motion_revision": 3
+  },
+  {
+    "name": "peach",
+    "source_url": "/jobs/chat-761361ade6dc/versions/v-881523baf4264548/assets/image.png",
+    "model_plan_key": "34c9ed3afb3baa9324f7e6e241f183f3642c2b44ef23b52db6e60fb1ce78d08a",
+    "poster": "peach.png",
+    "poster_sha256": "e309d022d575312bb71e20f54e88ab4cdeb525c0a19df76ecedb81141655d89b",
+    "control": "peach-motion-map.png",
+    "control_sha256": "ea78079752ca264ac52ea44f3557168153eed7cd9d4950c1b5393463285e5789",
+    "status": "bundled",
+    "generation": "manually reviewed built-in image_gen assets, not backend auto generation",
+    "effects": [
+      "water",
+      "mist"
+    ],
+    "motion_revision": 3
+  },
+  {
+    "name": "village",
+    "source_url": "/jobs/chat-e2bae1f9708e/versions/v-c8472d7658864ff2/assets/image.png",
+    "model_plan_key": "e6fba9a6dfe000b37d0ed2d1953cb2b6cf411848d46e2e8f20ef9db2b13d4e27",
+    "poster": "village.png",
+    "poster_sha256": "2bcfb465eb69607675d73862ba1817b50ffc89d88e56f7106f49d58489ce9673",
+    "control": "village-motion-map.png",
+    "control_sha256": "e7420b4b4d5bd48313c303cf48c5a9b7eba05519c7738f3325b603335618749d",
+    "status": "bundled",
+    "generation": "manually reviewed built-in image_gen assets, not backend auto generation",
+    "effects": [
+      "water",
+      "mist"
+    ],
+    "motion_revision": 3,
+    "wind": "village-wind-mask.png",
+    "wind_sha256": "d0f0547b6b3f182b9082781179a323bb6a8a1f89585c6e4998ae285273d4417d",
+    "user_approved_extensions": [
+      "wind"
+    ]
+  },
+  {
+    "name": "autumn",
+    "source_url": "/jobs/chat-aee10126b55f/versions/v-d278f18811cc4e08/assets/image.png",
+    "model_plan_key": "cef50aabcc8326d6738ae320dcf53ad863688d7c3f2d73a82d561f4c5175b55b",
+    "poster": "autumn.png",
+    "poster_sha256": "a1629ec82b4ac80b8c821970d0a3b40f5206a8665959a4b0cb58caae2e488f06",
+    "control": "autumn-motion-map.png",
+    "control_sha256": "a2227726a995af0baa942623a8f2820be1f27e86317beaa7caaa2b50d97991e4",
+    "status": "bundled",
+    "generation": "manually reviewed built-in image_gen assets, not backend auto generation",
+    "effects": [
+      "water",
+      "mist"
+    ],
+    "motion_revision": 3
+  },
+  {
+    "name": "snow",
+    "source_url": "/jobs/chat-a0900cb9c1ed/versions/v-0dbca793291a452f/assets/image.png",
+    "model_plan_key": "2eaae1f29345fcb7d3d5660b12281026a2ca19eb0bda075b420e4deb6f47c2ea",
+    "poster": "snow.png",
+    "poster_sha256": "94b8888444c20028b25ed65778fdd893a42c68d6092fdd7256bf30129f6e7c6a",
+    "control": "snow-motion-map.png",
+    "control_sha256": "9d6458263a6f450f9dbe459fa148d4458c2b4d83ce0b60f72d459d9a71e4fa4d",
+    "status": "bundled",
+    "generation": "manually reviewed built-in image_gen assets, not backend auto generation",
+    "effects": [
+      "mist"
+    ],
+    "motion_revision": 3
+  },
+  {
+    "name": "bamboo",
+    "source_url": "/jobs/chat-c3dcf51c1388/versions/v-18bf2926a2994701/assets/image.png",
+    "model_plan_key": "e82cc32ba26adb3361f7be8c16c38f11893f8dedc6243eca500e9811a6002f75",
+    "poster": "bamboo.png",
+    "poster_sha256": "0f76d26ab4e7a4d80c2d28eea2d34ae0b1f2ab76470d06b668615fad4507e848",
+    "control": "bamboo-motion-map.png",
+    "control_sha256": "4af5156b914eaf7c41436128dffe8434e657369c45a5ce8d88405e2259d607ed",
+    "status": "bundled",
+    "generation": "manually reviewed built-in image_gen assets, not backend auto generation",
+    "effects": [
+      "water"
+    ],
+    "motion_revision": 3
+  },
+  {
+    "name": "garden",
+    "source_url": "/jobs/chat-1d4c1abd6373/versions/v-d72bbe0a69c54c29/assets/image.png",
+    "model_plan_key": "854c12a089d4f3dd904fc4f1ee1d479fdcaf54f7b0e22dd9fff2546e8e8ed5c8",
+    "poster": "garden.png",
+    "poster_sha256": "68fc51bb3a0ac5aad954ced497b408572f1e74d6b36fdfdc28b9a3428594f7e2",
+    "control": "garden-motion-map.png",
+    "control_sha256": "649d9e0b8e8906762d04fe57eb29ff3166ee72cc7e75927f4d2df86c81280bce",
+    "status": "bundled",
+    "generation": "manually reviewed built-in image_gen assets, not backend auto generation",
+    "effects": [
+      "water",
+      "depth"
+    ],
+    "motion_revision": 3,
+    "wind": "garden-wind-mask.png",
+    "wind_sha256": "1fc51d2cbf2141cc5e695c4dcd4c20cc4adbc191d617a222bff3430f8daef1f5",
+    "user_approved_extensions": [
+      "wind"
+    ]
+  },
+  {
+    "name": "lotus",
+    "source_url": "/jobs/chat-c9ac95b33b61/versions/v-3bc9a1f9c8174e1b/assets/image.png",
+    "model_plan_key": "8dff84ca0082273d6bf05e1f821039c5ebf5ca171427f167dfa1ac915cd1934f",
+    "poster": "lotus.png",
+    "poster_sha256": "8514a7ed10b5ab0381f3e339319116162e548fad76e90ac04679f22feae7a85d",
+    "control": "lotus-motion-map.png",
+    "control_sha256": "56dca9b6a505bf859095d39c7379190a0da4ceacc095b417359aa8a0a1cc1b1f",
+    "status": "bundled",
+    "generation": "manually reviewed built-in image_gen assets, not backend auto generation",
+    "effects": [
+      "water",
+      "foliage"
+    ],
+    "motion_revision": 3
+  }
+]

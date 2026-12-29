@@ -1,0 +1,43 @@
+# Private configuration & credentials
+.env
+.env.*
+!.env.example
+
+# Local virtual environments, model weights & third-party clones
+.venv/
+.envs/
+models/
+third_party/
+
+# Runtime state, databases, caches & generated works
+.cache/
+.runtime/
+data/
+tmp/
+*.sqlite3
+*.sqlite3-*
+*.log
+
+# Frontend dependencies & build outputs
+node_modules/
+app/node_modules/
+app/dist/
+dist/
+
+# Optional 63 MB offline standalone viewer sample (distributed via GitHub Releases)
+app/public/phase8/scene.ply
+
+# Local media, archives & deliverables
+/evidence/
+/output/
+/submission/
+*.mp4
+*.mov
+*.webm
+*.zip
+
+# Python bytecode & OS files
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

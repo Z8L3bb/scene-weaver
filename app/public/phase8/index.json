@@ -1,0 +1,14 @@
+{
+  "job_id": "phase7_demo",
+  "files": [
+    "scene.ply",
+    "particles.bin",
+    "scene_camera.json",
+    "manifest.json",
+    "image.png",
+    "validation.json"
+  ],
+  "particle_floats_per_record": 14,
+  "particle_layout": "uint32 count followed by count * 14 floats (x,y,z, f_dc_0..2, opacity, scale_0..2, rot_0..3)",
+  "particle_count": 1179648
+}

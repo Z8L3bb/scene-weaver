@@ -1,0 +1,22 @@
+/* The doorway in the open book is the shared identity on every surface. */
+.intro-brand-lockup{display:flex;align-items:center;gap:12px}
+.intro-brand-lockup>.intro-brand-mark{width:42px;height:42px;flex:none;object-fit:contain;filter:brightness(0) invert(1)}
+.intro-brand-lockup>.intro-brand-name{display:block}
+.intro-brand-lockup .intro-brand-name>small{display:block;font:13px/1.5 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;letter-spacing:.03em;color:inherit;opacity:.75;margin-top:3px}
+html[data-theme=education] .intro-brand-lockup>.intro-brand-name{margin:0;font:inherit;letter-spacing:inherit;color:inherit}
+html[data-theme=education] .intro-brand-lockup .intro-brand-name>small{color:#617267;opacity:1}
+html[data-theme=education] .intro-brand-lockup>.intro-brand-mark{filter:none}
+html[data-theme=education] .spaces-brand img{width:40px;height:40px;object-fit:contain;flex:none}
+html[data-theme=education] #app[data-layout=showroom] .brand-mark{width:36px;height:36px;object-fit:contain;border-radius:0}
+html[data-theme=education] #assistant .assistant-app-icon{width:36px;height:36px}
+html[data-theme=education] #assistant .assistant-app-icon .assistant-mark{width:36px;height:36px;object-fit:contain;border-radius:0}
+html[data-theme=education] #assistant .assistant-avatar{border-radius:0;object-fit:contain}
+html[data-theme=education] #assistant .msg.welcome .assistant-avatar{border-radius:0;box-shadow:none}
+html[data-theme=education] .spaces-create img{width:26px;height:26px;object-fit:contain;flex:none}
+html[data-theme=education] #conversation-dock>img{width:30px;height:30px;object-fit:contain;border-radius:0}
+.agent-heading .agent-avatar>img,.brand-icon>img{width:100%;height:100%;object-fit:contain}
+@media(max-width:650px){
+  .intro-brand-lockup{gap:9px}
+  .intro-brand-lockup>.intro-brand-mark{width:34px;height:34px}
+  html[data-theme=education] #app[data-layout=showroom] .brand-mark{width:32px;height:32px}
+}

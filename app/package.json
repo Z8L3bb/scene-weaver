@@ -1,0 +1,19 @@
+{
+  "name": "scene-weaver-app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node tests/run.mjs"
+  },
+  "dependencies": {
+    "@sparkjsdev/spark": "2.3.1",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "vite": "^5.4.19"
+  }
+}

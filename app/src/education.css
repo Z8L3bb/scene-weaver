@@ -1,0 +1,449 @@
+/* Education edition. Existing IDs and rendering surfaces remain the integration contract. */
+html[data-theme=education]{color-scheme:light;--bg:#f7f6f1;--panel:#fffefa;--line:#dce2d9;--muted:#637269;--text:#25392e;--accent:#215c47;--purple:#215c47;--green:#30694f;--red:#a53f39;--paper:#f7f6f1;--ink:#25392e;--forest:#215c47;--soft:#edf1e9;font-family:"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif}
+html[data-theme=education] body{background:var(--paper);color:var(--ink)}
+/* Empty collections use document flow so their next step can always be reached. */
+html[data-theme=education] #spaces-preview:has(#spaces-empty:not([hidden])){overflow-y:auto;overscroll-behavior-y:contain}
+html[data-theme=education] #spaces-preview:has(#spaces-empty:not([hidden])) .spaces-content{flex:1 0 auto;padding:24px 0;justify-content:center}
+html[data-theme=education] #spaces-preview:has(#spaces-empty:not([hidden])) #spaces-empty{flex:none;padding-bottom:24px}
+@media(max-width:400px){
+ html[data-theme=education] .spaces-header{flex-wrap:wrap;gap:16px}
+ html[data-theme=education] .spaces-brand{flex:none;max-width:100%}
+ html[data-theme=education] .spaces-header-actions{width:100%;gap:16px}
+ html[data-theme=education] .spaces-search{flex:1;min-width:0}
+ html[data-theme=education] .spaces-header .spaces-search input{width:100%}
+}
+html[data-theme=education] ::selection{background:#ccdfd0;color:#173e2e}
+html[data-theme=education] :focus-visible{outline:2px solid var(--forest);outline-offset:4px}
+html[data-theme=education] :is(input,textarea,select){caret-color:var(--forest);color:var(--ink);background:#fffefa;border-color:var(--line)}
+html[data-theme=education] :is(input,textarea)::placeholder{color:#69776d}
+html[data-theme=education] button:disabled{opacity:.45;cursor:not-allowed}
+html[data-theme=education] :is(button,input,select,textarea){font-family:inherit}
+html[data-theme=education] .muted{color:var(--muted)}
+html[data-theme=education] :is(dialog,#workbench-tools,#sidebar){scrollbar-color:#b8c8ba transparent;scrollbar-width:thin}
+html[data-theme=education] :is(dialog,#workbench-tools){color:var(--ink);background:#fffefa;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 70px #263c2720}
+html[data-theme=education] dialog::backdrop{background:#263c2738;backdrop-filter:blur(5px)}
+html[data-theme=education] :is(.primary,#btn-primary,#btn-direct,#btn-send,#btn-generation-done,#project-edit-save,#image-creation-return){background:var(--forest)!important;color:#fff!important;box-shadow:none!important;border-color:transparent!important}
+html[data-theme=education] :is(.primary,#btn-primary,#btn-direct,#btn-send,#btn-generation-done):hover:not(:disabled){background:#174532!important}
+html[data-theme=education] .danger{color:#a53f39;background:#faece7;border-color:#e7c9c1}
+html[data-theme=education] .quiet{background:transparent;color:var(--forest);border-color:var(--line)}
+html[data-theme=education] .quiet:hover:not(:disabled){background:#e8eee5;color:#174532}
+html[data-theme=education] .eyebrow,html[data-theme=education] .panel-eyebrow{display:none}
+/* Opening: a real illustrated landscape, with accessible HTML copy and action. */
+html[data-theme=education] .site-intro{background:var(--paper);color:var(--ink);cursor:default}
+.literary-hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;animation:literary-arrive 1.6s ease-out both}
+html[data-theme=education] .site-intro :is(#intro-canvas,.intro-fallback,.intro-atmosphere){display:none}
+html[data-theme=education] .intro-brand{left:5vw;top:36px;font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:24px;color:#234331;letter-spacing:.12em}
+html[data-theme=education] .intro-brand span{font:12px/1.5 system-ui,sans-serif;letter-spacing:.08em;color:#617267}
+html[data-theme=education] .intro-copy{left:8vw;top:38%;transform:translateY(-20%);text-align:left;white-space:normal;pointer-events:auto;max-width:520px;animation:none}
+html[data-theme=education] .intro-copy h1{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:clamp(32px,4.1vw,62px);line-height:1.45;letter-spacing:.02em;color:#234331;text-shadow:none;font-weight:600;padding:0;margin:0 0 25px}
+html[data-theme=education] .intro-copy p{font-size:15px;line-height:2;color:#526458;letter-spacing:.03em;margin:0 0 32px}
+html[data-theme=education] .intro-copy .literary-stroke-run{--intro-stroke-spacing:.02em;height:1em;vertical-align:-.1em;padding-right:0}
+html[data-theme=education] .intro-copy p .literary-stroke-run{--intro-stroke-spacing:.03em}
+.intro-enter{padding:15px 24px;border:0;border-radius:8px;background:var(--forest);color:white;font-size:15px;display:inline-flex;align-items:center;gap:32px;transition:background .2s,transform .2s}
+.intro-enter:hover{background:#174532;transform:translateY(-2px)}
+html[data-theme=education] .intro-hint{left:5vw;right:5vw;bottom:28px;transform:none;justify-content:space-between;color:#526458;font-size:12px;letter-spacing:.08em;animation:none}
+html[data-theme=education] .intro-hint .intro-key-hint{width:auto;height:auto;background:none;box-shadow:none;border-radius:0;animation:none;font-size:12px}
+@keyframes literary-arrive{from{opacity:.3;transform:scale(1.025)}to{opacity:1;transform:none}}
+/* Gallery keeps the existing spatial portal renderer and interaction geometry. */
+html[data-theme=education] #spaces-preview{background:var(--paper);color:var(--ink)}
+html[data-theme=education] .spaces-header{padding:24px 40px}
+html[data-theme=education] .spaces-brand{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:22px;font-weight:600;letter-spacing:.06em;color:var(--ink)}
+html[data-theme=education] .spaces-brand img{filter:none;width:32px;height:32px}
+html[data-theme=education] .spaces-brand small{font:12px/1.6 "Noto Sans CJK SC",sans-serif;letter-spacing:.02em;color:var(--muted)}
+html[data-theme=education] .spaces-search input{width:190px;color:var(--ink);border-color:#b7c4b7;font-size:13px;padding:9px 0}
+html[data-theme=education] .spaces-library-link{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+html[data-theme=education] .spaces-action-icon{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+html[data-theme=education] .spaces-search{position:relative;display:block}
+html[data-theme=education] .spaces-search>.spaces-action-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+html[data-theme=education] .spaces-search input{padding-left:34px;box-sizing:border-box}
+html[data-theme=education] .spaces-search:focus-within>.spaces-action-icon{color:var(--forest)}
+html[data-theme=education] .spaces-eyebrow{display:none}
+html[data-theme=education] .spaces-introduction h1{font-family:"Noto Serif CJK SC","Songti SC",serif;color:#294b38;font-size:34px;font-weight:500;letter-spacing:.025em;margin:10px 0 12px}
+html[data-theme=education] .spaces-introduction p{color:var(--muted);font-size:14px;letter-spacing:.02em}
+html[data-theme=education] #spaces-track::before{background:#d7dfd1;box-shadow:none;height:1px}
+html[data-theme=education] .space-card::after{background:none;filter:none}
+html[data-theme=education] .portal-caption strong,html[data-theme=education] .space-card[data-selected=true] .portal-caption strong{font-size:15px;color:#294b38;letter-spacing:.02em}
+html[data-theme=education] .portal-caption>span,html[data-theme=education] .space-card[data-selected=true]:hover .portal-caption>span{color:#566b5e;font-size:12px;letter-spacing:0}
+html[data-theme=education] .spaces-navigation button{color:var(--forest);border-color:#c8d3c4;background:#f7f6f1;width:40px;height:40px}
+html[data-theme=education] .spaces-navigation button:hover{background:#e4ecdf;border-color:#718a72}
+html[data-theme=education] #spaces-position{color:#526458;font-size:12px}
+html[data-theme=education] .spaces-footer{padding-bottom:28px}
+html[data-theme=education] .spaces-create{border:0;border-radius:9px;background:var(--forest);color:#fff;font-size:14px;padding:15px 22px;min-width:270px}
+html[data-theme=education] .spaces-create:hover{background:#174532}
+html[data-theme=education] .spaces-create img{filter:none}
+html[data-theme=education] :is(#spaces-notice,#spaces-empty p){color:var(--muted);font-size:14px}
+html[data-theme=education] #spaces-empty h2{color:var(--ink);font-family:"Noto Serif CJK SC",serif;font-size:28px}
+html[data-theme=education] #spaces-empty a{color:#fff;background:var(--forest);border:0;font-size:14px}
+html[data-theme=education] #spaces-empty>img{filter:none}
+html[data-theme=education] .spaces-undo-item{background:#fffefa;color:var(--ink);border-color:var(--line);font-size:13px;backdrop-filter:none}
+html[data-theme=education] .spaces-undo-item button{color:var(--forest);font-size:13px}
+html[data-theme=education] #portal-cancel{background:#fffefa;color:var(--forest);width:auto;font-size:13px}
+/* Main workspace: stable canvas, one quiet header and one action rail. */
+html[data-theme=education] #app[data-layout=showroom]{background:var(--paper)}
+html[data-theme=education] #app[data-layout=showroom] #topbar{height:76px;padding:0 30px;background:#f7f6f1f5;border-bottom:1px solid var(--line);gap:28px}
+html[data-theme=education] #app[data-layout=showroom] .brand{font-size:22px;font-family:"Noto Serif CJK SC",serif;letter-spacing:.04em;color:var(--ink)}
+html[data-theme=education] #app[data-layout=showroom] .brand small{font:12px/1.5 "Noto Sans CJK SC",sans-serif;color:var(--muted);letter-spacing:0}
+html[data-theme=education] #app[data-layout=showroom] .brand-mark{filter:none}
+html[data-theme=education] #app[data-layout=showroom] #project-title{font-size:16px;color:var(--ink);font-family:"Noto Serif CJK SC",serif}
+html[data-theme=education] #app[data-layout=showroom] .top-actions .quiet{font-size:13px;color:#355641;min-height:44px}
+html[data-theme=education] #app[data-layout=showroom] .status-pill{background:#e7eee1;color:#486044;font-size:12px}
+html[data-theme=education] #app[data-layout=showroom] #workspace{inset:76px 0 0;padding:0}
+html[data-theme=education] #app[data-layout=showroom] #result-surface{inset:18px 28px 94px;border-radius:12px;background:#e9ede6;border:0;box-shadow:none;overflow:hidden}
+html[data-theme=education] #app[data-layout=showroom][data-view=scene] #result-surface{inset:0;border-radius:0}
+html[data-theme=education] #app[data-layout=showroom] .workspace-toolbar{left:28px;right:28px;bottom:22px}
+html[data-theme=education] #app[data-layout=showroom] .view-tabs{background:#e9eee4;border:0;backdrop-filter:none;border-radius:8px}
+html[data-theme=education] #app[data-layout=showroom] .view-tabs button{font-size:13px;color:#536951;border-radius:6px;min-height:40px}
+html[data-theme=education] #app[data-layout=showroom] .view-tabs button[aria-selected=true]{color:#fff;background:var(--forest)}
+html[data-theme=education] #app[data-layout=showroom] .view-tabs button:hover:not(:disabled){color:#204633;background:#d7e3d2}
+html[data-theme=education] #app[data-layout=showroom] #btn-fullscreen{background:#fffefaf0;color:var(--forest);backdrop-filter:none;border-radius:8px}
+html[data-theme=education] #conversation-dock{background:#fffefa;color:var(--forest);border:1px solid var(--line);border-radius:8px;backdrop-filter:none;width:220px;bottom:22px}
+html[data-theme=education] #conversation-dock strong{color:var(--forest);font-size:13px;letter-spacing:0}
+html[data-theme=education] #conversation-dock .dock-open{color:var(--forest)}
+html[data-theme=education] #app[data-layout=showroom] .workspace-next{bottom:24px;right:86px}
+html[data-theme=education] #app[data-layout=showroom] #btn-primary{font-size:14px;min-height:44px;border-radius:8px;padding:10px 20px;backdrop-filter:none}
+html[data-theme=education] #app[data-layout=showroom] #task-strip{bottom:100px;left:40px;color:var(--ink);background:#fffefaeF;border-color:var(--line);font-size:12px;backdrop-filter:none;max-width:calc(100% - 80px)}
+html[data-theme=education] #app[data-layout=showroom] #result-notice{top:30px;left:40px;background:#fffefaeb;color:var(--ink);font-size:12px;border-color:var(--line)}
+html[data-theme=education] #app[data-layout=showroom] #canvas-empty{background:#f0f2e9;color:var(--ink)}
+html[data-theme=education] #app[data-layout=showroom] #canvas-empty h2{font-family:"Noto Serif CJK SC",serif;font-size:30px;line-height:1.6;letter-spacing:0}
+html[data-theme=education] #app[data-layout=showroom] #canvas-empty p{font-size:15px;color:var(--muted);line-height:2}
+html[data-theme=education] #app[data-layout=showroom] .empty-mark{filter:none;width:55px;height:55px;opacity:.8}
+html[data-theme=education] #app[data-layout=showroom] #btn-start{background:var(--forest);color:white;font-size:14px;border:0;border-radius:8px;padding:12px 22px}
+html[data-theme=education] #canvas-loading{color:var(--ink);background:#f7f6f1bb}
+html[data-theme=education] #canvas-error{color:#853d32;background:#fffefa}
+/* Library, version tools and confirmations use the same paper surface. */
+html[data-theme=education] #app[data-layout=showroom] #sidebar{background:#fffefa;color:var(--ink);border-color:var(--line);box-shadow:0 18px 60px #263c2720}
+html[data-theme=education] #app[data-layout=showroom] #panel-backdrop{background:#263c2738;backdrop-filter:blur(3px)}
+html[data-theme=education] #app[data-layout=showroom] :is(.library-heading h2,.project-row .copy strong,#library-title){color:var(--ink);font-size:15px}
+html[data-theme=education] #app[data-layout=showroom] :is(.library-heading #project-count,.project-row .copy small,.library-footer-note .muted){color:var(--muted);font-size:12px}
+html[data-theme=education] #app[data-layout=showroom] :is(.library-toolbar input,#workbench-tools select){background:#f5f6ef;border-color:var(--line);color:var(--ink);font-size:13px}
+html[data-theme=education] #app[data-layout=showroom] .project-row:hover{background:#f0f3e9}
+html[data-theme=education] #app[data-layout=showroom] .project-row:has(.selected){background:#eaf0e4;border-color:#b7cab5}
+html[data-theme=education] #app[data-layout=showroom] :is(.project-row-actions button,.icon-button,.library-footer-note .quiet){color:#526b55;font-size:12px}
+html[data-theme=education] :is(#sidebar #trash-panel summary,#sidebar .trash-item,.library-empty,.library-empty strong){color:var(--ink);font-size:13px}
+html[data-theme=education] #sidebar .trash-item button{font-size:12px;color:var(--forest);background:#eaf0e4}
+html[data-theme=education] #app[data-layout=showroom] #library-notice{color:var(--ink);background:#eef2e8;font-size:13px}
+html[data-theme=education] #app[data-layout=showroom] #workbench-tools{background:#fffefa;backdrop-filter:none}
+html[data-theme=education] #app[data-layout=showroom] #workbench-tools :is(h1,h2,label,summary,.quiet,.tool-entry,.tool-quick-action,.tools-fold-body span,.version-control,.glass){color:var(--ink);font-size:13px}
+html[data-theme=education] #app[data-layout=showroom] #workbench-tools :is(.tool-quick-action,.tools-footer .quiet){background:#edf2e7;border-color:transparent;box-shadow:none;border-radius:8px}
+html[data-theme=education] #app[data-layout=showroom] #workbench-tools .tool-quick-action{min-height:66px;flex-direction:row;gap:8px}
+html[data-theme=education] #app[data-layout=showroom] #workbench-tools :is(details,p,.tool-entry-arrow,.result-details span,#image-parameter-text){color:var(--muted);font-size:12px;line-height:1.8}
+html[data-theme=education] #app[data-layout=showroom] #workbench-tools button[aria-pressed=true]{background:#dbe8d5;color:#204633;border-color:#abc1a4}
+html[data-theme=education] :is(#project-edit-dialog,#settings-dialog,#project-action-dialog,#error-dialog){background:#fffefa;color:var(--ink);border-color:var(--line)}
+html[data-theme=education] #project-edit-dialog :is(.project-edit-field,#project-edit-name){color:var(--ink);font-size:14px}
+html[data-theme=education] #project-edit-name{background:#f5f6ef;border-color:#b7cab5}
+html[data-theme=education] #error-details{color:#853d32;white-space:pre-wrap;overflow-wrap:anywhere}
+/* Assistant is an actual dock on wide workspaces and a modal elsewhere. */
+html[data-theme=education] :is(#assistant-host,#app)[data-layout=showroom] #assistant{background:#fffefa;color:var(--ink);border-radius:16px;box-shadow:0 18px 70px #263c2720;border:1px solid var(--line)}
+html[data-theme=education] :is(#assistant-host,#app)[data-layout=showroom] .assistant-heading{padding:22px 24px 14px;border-color:var(--line)}
+html[data-theme=education] .assistant-eyebrow,html[data-theme=education] .assistant-project-label{display:none}
+html[data-theme=education] .assistant-app-icon{background:none;border:0;box-shadow:none;width:30px;height:30px}
+html[data-theme=education] :is(#assistant-host,#app)[data-layout=showroom] .assistant-heading h2{font-family:"Noto Serif CJK SC",serif;font-size:24px;font-weight:500;color:var(--ink)}
+html[data-theme=education] :is(#assistant-host,#app)[data-layout=showroom] :is(.assistant-name,.assistant-name #assistant-project,#assistant-new,#assistant-close){color:#526458;font-size:12px}
+html[data-theme=education] :is(#assistant-host,#app)[data-layout=showroom] #chat-scroll{padding:24px}
+html[data-theme=education] :is(#assistant-host,#app)[data-layout=showroom] .msg.agent .bubble{color:var(--ink);font-size:14px;line-height:1.9}
+html[data-theme=education] :is(#assistant-host,#app)[data-layout=showroom] .msg.user .bubble{background:#e7efe2;color:#244431;border-radius:12px 12px 3px 12px;box-shadow:none;font-size:14px}
+html[data-theme=education] :is(#assistant-host,#app)[data-layout=showroom] .who{font-size:12px;color:#667466}
+html[data-theme=education] :is(#assistant-host,#app)[data-layout=showroom] .msg .result-link{color:var(--forest);font-size:13px}
+html[data-theme=education] :is(#assistant-host,#app)[data-layout=showroom] #creative-panel h3{color:var(--ink);font-size:14px}
+html[data-theme=education] :is(#assistant-host,#app)[data-layout=showroom] #design-options{display:flex;flex-direction:column;gap:8px}
+html[data-theme=education] :is(#assistant-host,#app)[data-layout=showroom] .design-option{min-height:0;padding:12px 14px;background:#f7f8f2;border:1px solid #dce2d9;border-radius:9px;box-shadow:none;gap:8px;transform:none}
+html[data-theme=education] :is(#assistant-host,#app)[data-layout=showroom] .design-option[aria-pressed=true]{background:#eaf1e4;border-color:#789c76;box-shadow:none}
+html[data-theme=education] .design-option-number{display:none}
+html[data-theme=education] :is(#assistant-host,#app)[data-layout=showroom] .design-option strong{font-size:13px}
+html[data-theme=education] :is(#assistant-host,#app)[data-layout=showroom] .design-option small{font-size:12px;color:#63715d}
+html[data-theme=education] .design-option[aria-pressed=true]::after{background:var(--forest)}
+html[data-theme=education] :is(#assistant-host,#app)[data-layout=showroom] #composer{background:#fffefa;padding:16px 24px 22px;border-top:1px solid var(--line)}
+html[data-theme=education] :is(#assistant-host,#app)[data-layout=showroom] .composer-box{background:#f7f8f2;border-color:var(--line);border-radius:10px;box-shadow:none}
+html[data-theme=education] :is(#assistant-host,#app)[data-layout=showroom] .composer-box:focus-within{border-color:#658d69;box-shadow:0 0 0 2px #d9e7d4}
+html[data-theme=education] :is(#assistant-host,#app)[data-layout=showroom] .composer-box textarea{color:var(--ink);font-size:14px;caret-color:var(--forest)}
+html[data-theme=education] #assistant .composer-box textarea::placeholder{color:#69776d}
+html[data-theme=education] :is(#assistant-host,#app)[data-layout=showroom] .composer-box button{border-radius:8px;box-shadow:none}
+html[data-theme=education] #assistant .composer-settings small{display:none}
+html[data-theme=education] #assistant .generation-settings-trigger{color:#63715d;font-size:12px}
+html[data-theme=education] #assistant .creative-actions button{font-size:13px;min-height:40px;border-radius:8px}
+html[data-theme=education] #assistant .msg.welcome .bubble{font-size:18px;line-height:1.9}
+html[data-theme=education] #assistant .msg.welcome .assistant-avatar{box-shadow:none}
+/* Settings keep all existing controls, with less nested chrome. */
+html[data-theme=education] #generation-dialog{background:#fffefa;color:var(--ink);border-radius:16px}
+html[data-theme=education] #generation-dialog :is(h2,legend){color:var(--ink)}
+html[data-theme=education] #generation-dialog :is(.generation-help,.generation-footer small,.generation-example figcaption,#generation-preview-label){color:#637269;font-size:12px}
+html[data-theme=education] #generation-dialog .generation-options{background:#edf1e7;border-radius:8px}
+html[data-theme=education] #generation-dialog .generation-options button{color:#526458;border-radius:6px;font-size:13px}
+html[data-theme=education] #generation-dialog .generation-options button[aria-pressed=true]{background:#fffefa;color:var(--forest);box-shadow:0 2px 5px #263c2712}
+html[data-theme=education] #generation-dialog .generation-example{border:0;background:#f3f4ec;border-radius:12px;box-shadow:none}
+html[data-theme=education] #generation-dialog .generation-example-frame{background:#e8ecdf;border-radius:8px;box-shadow:none}
+html[data-theme=education] #generation-dialog #btn-preview-variation{color:var(--forest);font-size:12px}
+/* Existing generation canvases remain intact; captions adapt to light surroundings. */
+html[data-theme=education] #image-creation{background:transparent;border:0;box-shadow:none;color:var(--ink)}
+html[data-theme=education] #image-creation::backdrop{background:#f7f6f1d9;backdrop-filter:blur(10px)}
+html[data-theme=education] .image-creation-status p{color:var(--ink);font-size:17px;text-shadow:none}
+html[data-theme=education] .image-creation-status small,html[data-theme=education] #image-creation-count{color:#566b5e;font-size:12px}
+html[data-theme=education] #image-creation-hide{color:var(--forest);background:#fffefa;border-color:var(--line);font-size:13px}
+html[data-theme=education] #app[data-layout=showroom] .generation-heading{top:24px;left:24px;right:24px;font-size:15px;color:var(--ink)}
+html[data-theme=education] #app[data-layout=showroom] #generation-progress{top:66px;left:24px;color:var(--ink);background:#fffefaeb}
+html[data-theme=education] #app[data-layout=showroom] #generation-surface .generation-caption{top:66px;right:24px!important}
+html[data-theme=education] #app[data-layout=showroom] #btn-skip-generation{background:#fffefa;color:var(--forest);border-color:var(--line);font-size:12px}
+html[data-theme=education] #app[data-layout=showroom] :is(#generation-steps,.space-replay-steps){bottom:24px;left:24px;color:#294b38;background:#fffefaeb;border-radius:8px;padding:12px;font-size:12px}
+html[data-theme=education] .generation-heading small{color:#526458}
+@media(min-width:1100px){
+ html[data-theme=education] #assistant-host[data-layout=showroom] #assistant[data-docked=true]{position:fixed;inset:94px 24px 24px auto;margin:0;width:360px;height:auto;max-height:none;max-width:none;box-shadow:none;z-index:30;transform:none}
+ html[data-theme=education] #app[data-right-open=true] #workspace{right:384px}
+ html[data-theme=education] #app[data-right-open=true][data-view=scene] #workspace{right:408px}
+ html[data-theme=education] #app[data-right-open=true] #conversation-dock{display:none}
+ html[data-theme=education] #assistant[data-docked=true] .assistant-heading{padding:20px}
+ html[data-theme=education] #assistant[data-docked=true] #chat-scroll{padding:20px}
+ html[data-theme=education] #assistant[data-docked=true] #composer{padding:14px 18px 18px}
+}
+@media(max-width:1099px){
+ html[data-theme=education] #app[data-layout=showroom] .workspace-next{bottom:80px;right:28px}
+ html[data-theme=education] #app[data-layout=showroom] #result-surface{bottom:144px}
+ html[data-theme=education] #app[data-layout=showroom] #task-strip{bottom:150px}
+}
+@media(max-width:650px){
+ html[data-theme=education] .literary-hero{object-position:65% center;top:24%;height:76%;opacity:.95}
+ html[data-theme=education] .intro-brand{top:24px;left:24px;font-size:20px}
+ html[data-theme=education] .intro-copy{left:24px;right:24px;top:16%;transform:none;max-width:none}
+ html[data-theme=education] .intro-copy h1{font-size:34px;line-height:1.4;margin-bottom:16px}
+ html[data-theme=education] .intro-copy p{font-size:13px;line-height:1.9;margin-bottom:20px;max-width:320px}
+ html[data-theme=education] .intro-enter{font-size:13px;padding:12px 18px}
+ html[data-theme=education] .intro-hint{left:24px;right:24px;bottom:20px;font-size:11px}
+ html[data-theme=education] .intro-key-hint{display:none}
+ html[data-theme=education] .spaces-header{padding:20px}
+ html[data-theme=education] .spaces-brand{font-size:20px;gap:8px}
+ html[data-theme=education] .spaces-brand small{font-size:10px;max-width:180px}
+ html[data-theme=education] .spaces-search input{width:90px;font-size:12px}
+ html[data-theme=education] .spaces-introduction h1{font-size:26px}
+ html[data-theme=education] .spaces-introduction p{font-size:12px}
+ html[data-theme=education] .portal-caption strong{font-size:13px}
+ html[data-theme=education] .portal-caption>span{font-size:11px}
+ html[data-theme=education] .spaces-footer{padding:20px}
+ html[data-theme=education] #app[data-layout=showroom] #topbar{height:68px;padding:0 16px;gap:12px}
+ html[data-theme=education] #app[data-layout=showroom] .brand{font-size:16px}
+ html[data-theme=education] #app[data-layout=showroom] #project-title{font-size:14px;max-width:calc(100vw - 190px)}
+ html[data-theme=education] #app[data-layout=showroom] #workspace{top:68px}
+ html[data-theme=education] #app[data-layout=showroom] #result-surface{inset:12px 12px 166px;border-radius:8px}
+ html[data-theme=education] #app[data-layout=showroom] .workspace-toolbar{left:16px;right:16px;bottom:74px}
+ html[data-theme=education] #conversation-dock{bottom:18px;height:42px}
+ html[data-theme=education] #app[data-layout=showroom] .workspace-next{bottom:124px;right:16px}
+ html[data-theme=education] #app[data-layout=showroom] #btn-primary{font-size:13px;min-height:40px}
+ html[data-theme=education] #app[data-layout=showroom] #task-strip{bottom:172px;left:20px;max-width:calc(100% - 40px);font-size:12px}
+ html[data-theme=education] #app[data-layout=showroom] #result-notice{top:20px;left:20px;max-width:calc(100% - 40px)}
+ html[data-theme=education] #app[data-layout=showroom] #canvas-empty h2{font-size:23px;padding:0 16px}
+ html[data-theme=education] #app[data-layout=showroom] #canvas-empty p{font-size:13px;padding:0 16px}
+ html[data-theme=education] #assistant-host[data-layout=showroom] #assistant{inset:auto 0 0;margin:0;width:100%;max-width:100%;height:min(720px,92dvh);max-height:92dvh;border-radius:18px 18px 0 0}
+ html[data-theme=education] #assistant-host[data-layout=showroom] #assistant :is(.assistant-heading,#chat-scroll){padding:18px 20px}
+ html[data-theme=education] #assistant-host[data-layout=showroom] #composer{padding:14px 20px 22px}
+ html[data-theme=education] #generation-dialog{border-radius:16px;padding:22px 20px}
+ html[data-theme=education] #app[data-layout=showroom] :is(#generation-steps,.space-replay-steps){font-size:10px;left:12px;bottom:12px;width:calc(100% - 24px);padding:8px}
+ html[data-theme=education] #app[data-layout=showroom] .generation-heading{left:16px;right:16px;top:18px;font-size:13px}
+ html[data-theme=education] #app[data-layout=showroom] #generation-progress{left:16px;top:54px}
+}
+@media(max-height:600px) and (min-width:651px){html[data-theme=education] .intro-copy{top:30%}html[data-theme=education] .intro-copy h1{font-size:38px}html[data-theme=education] .intro-copy p{font-size:13px;margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){.literary-hero{animation:none}.intro-enter{transition:none}}
+/* Keep shrink-to-fit chat bubbles readable in the narrower desktop dock. */
+html[data-theme=education] :is(#assistant-host,#app)[data-layout=showroom] .msg.user{width:90%;max-width:90%;grid-template-columns:minmax(0,1fr)}
+html[data-theme=education] :is(#assistant-host,#app)[data-layout=showroom] .msg.user .bubble{justify-self:end;max-width:100%;width:fit-content}
+html[data-theme=education] .spaces-navigation :is(#spaces-prev,#spaces-next){color:var(--forest);background:#e5ebdf;border:0;backdrop-filter:none}
+html[data-theme=education] .spaces-navigation #spaces-delete{color:var(--forest);background:transparent}
+html[data-theme=education] #spaces-delete .delete-label{background:#fffefa;color:var(--ink);font-size:12px}
+html[data-theme=education] .spaces-create{box-shadow:none}
+html[data-theme=education] .intro-key-hint{background:#f7f6f1d9;padding:5px 8px;border-radius:4px}
+html[data-theme=education] #assistant-host[data-layout=showroom] #assistant::backdrop{background:#f7f6f1d9;backdrop-filter:blur(10px)}
+html[data-theme=education] #app[data-layout=showroom] #toggle-tools[aria-expanded=true]{color:var(--forest);background:#e4ecdf}
+html[data-theme=education] #app[data-layout=showroom] #workbench-tools details summary::after{color:var(--forest)}
+
+/* Let the scene stay primary; the creation entry becomes clear on intent. */
+html[data-theme=education] #app:has(#result-surface[data-mode=scene]){background-color:var(--scene-surface,#e8ebe2);background-image:var(--scene-edge-background,none);background-size:100% 100%;background-repeat:no-repeat}
+html[data-theme=education] #app:has(#result-surface[data-mode=scene]) #topbar{background:var(--scene-surface,#e8ebe2)}
+html[data-theme=education] #app[data-layout=showroom] #result-surface[data-mode=scene]{background:var(--scene-canvas,#dce2d5)}
+@media(hover:hover) and (pointer:fine){
+ html[data-theme=education] .spaces-create,
+ html[data-theme=education] #app:has(#result-surface[data-mode=scene]) #conversation-dock{
+  backdrop-filter:blur(8px);transition:background 220ms ease-out,border-color 220ms ease-out,color 220ms ease-out;
+ }
+ html[data-theme=education] .spaces-create{background:#215c4714;color:var(--forest)}
+ html[data-theme=education] .spaces-create:is(:hover,:focus-visible,:active){background:var(--forest);color:#fff}
+ html[data-theme=education] #app:has(#result-surface[data-mode=scene]) #conversation-dock{background:#fffefa40;border-color:#dce2d940}
+ html[data-theme=education] #app:has(#result-surface[data-mode=scene]) #conversation-dock:is(:hover,:focus-visible,:active){background:#fffefa;border-color:var(--line)}
+ html[data-theme=education] .spaces-create > :is(img,span),
+ html[data-theme=education] #app:has(#result-surface[data-mode=scene]) #conversation-dock > :is(img,span){opacity:.55;transition:opacity 220ms ease-out}
+ html[data-theme=education] .spaces-create:is(:hover,:focus-visible,:active) > :is(img,span),
+ html[data-theme=education] #app:has(#result-surface[data-mode=scene]) #conversation-dock:is(:hover,:focus-visible,:active) > :is(img,span){opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-theme=education] .spaces-create,
+ html[data-theme=education] .spaces-create > :is(img,span),
+ html[data-theme=education] #app:has(#result-surface[data-mode=scene]) #conversation-dock,
+ html[data-theme=education] #app:has(#result-surface[data-mode=scene]) #conversation-dock > :is(img,span){transition:none}
+}
+
+/* Scene animations reserve a separate row above the persistent view controls. */
+html[data-theme=education] #app[data-layout=showroom] #result-surface[data-mode=scene] :is(#generation-steps,.space-replay-steps){bottom:96px}
+html[data-theme=education] #app[data-layout=showroom] #result-surface[data-mode=scene] .space-replay-presentation p{bottom:156px}
+@media(max-width:650px){
+ html[data-theme=education] #app[data-layout=showroom] #result-surface[data-mode=scene] :is(#generation-steps,.space-replay-steps){bottom:140px}
+ html[data-theme=education] #app[data-layout=showroom] #result-surface[data-mode=scene] .space-replay-presentation p{bottom:200px}
+}
+
+/* Keep replay labels out of the expanding doorway; show them once inside. */
+html.portal-unfolding .space-replay-presentation{visibility:hidden}
+
+/* Library selection stays separate from opening a project. */
+.library-manage{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0}
+.library-manage label{display:flex;align-items:center;gap:7px;font-size:12px}
+.library-help{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 10px}
+.library-batch{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:10px;margin-bottom:10px;border:1px solid var(--line);border-radius:10px}
+.library-batch[hidden]{display:none}
+.library-batch button,.library-manage button{font-size:12px;padding:7px 10px;min-height:34px}
+.library-batch [role=status]{font-size:12px;color:var(--muted);margin-right:auto}
+#sidebar input.library-select,#project-favorites-only{width:17px;height:17px;flex:none;accent-color:#215c47;cursor:pointer;align-self:center}
+#sidebar .trash-item:has(.library-select){position:relative;padding-left:29px}
+#sidebar .trash-item>.library-select{position:absolute;left:0;top:17px}
+html[data-theme=education] #app[data-layout=showroom] .project-favorite[aria-pressed=true]{color:#215c47;background:#e5eddf}
+#project-action-description,#library-notice{white-space:pre-line;overflow-wrap:anywhere}
+#project-action-description{max-height:45vh;overflow:auto}
+@media(max-width:600px){#app[data-layout=showroom] .project-row{gap:2px;padding:4px 0}#app[data-layout=showroom] .project-row-actions{gap:0}#app[data-layout=showroom] .project-row-actions button{width:29px}#app[data-layout=showroom] .project-row .project-item img{width:42px;height:42px}}
+
+#sidebar>.library-manage,#sidebar>.library-help{margin-left:22px;margin-right:22px;flex:none}
+#sidebar>.library-batch{margin-left:12px;margin-right:12px;flex:none}
+.library-manage[hidden]{display:none}
+#app[data-layout=showroom] .project-row:has(.library-select:checked){background:#eaf0e4;border-color:#b7cab5}
+
+.spaces-library-link{color:var(--forest);font-size:14px;white-space:nowrap;text-decoration:none;padding:10px 12px}
+
+#app[data-layout=showroom] .project-row .project-exhibition-status{white-space:normal;line-height:1.6;font-size:11px;color:#6b725b}
+#app[data-layout=showroom] .project-row .project-exhibition-status[data-visible=false]{color:#8a5937}
+.project-order-controls{display:flex;align-items:center;gap:5px;flex:none}
+.project-order-controls>span{font-size:11px;color:var(--muted)}
+.project-order-controls button{width:30px;min-height:36px;padding:4px}
+#project-order-toggle[aria-pressed=true]{background:#e5eddf}
+#project-batch-toggle[hidden]{display:none}
+
+/* On short screens the entire library scrolls, rather than collapsing its list. */
+@media(max-height:650px){
+ html[data-theme=education] #app[data-layout=showroom] #sidebar{bottom:12px;overflow-y:auto;overscroll-behavior-y:contain}
+ html[data-theme=education] #app[data-layout=showroom] #project-list{flex:none;overflow:visible}
+ html[data-theme=education] #app[data-layout=showroom] .library-footer{max-height:none;overflow:visible}
+}
+@media(pointer:coarse), (max-width:650px){
+ html[data-theme=education] #app[data-layout=showroom] .project-row-actions button{width:44px;height:44px}
+ html[data-theme=education] #app[data-layout=showroom] :is(.library-toolbar .new-project,.icon-button,.library-manage button,.library-batch button,.project-order-controls button,#btn-settings){min-width:44px;min-height:44px}
+ html[data-theme=education] #sidebar .library-manage label{min-height:44px}
+ html[data-theme=education] #assistant-host[data-layout=showroom] :is(#assistant-name-toggle,#btn-creative-settings,#assistant-close,#assistant-new){min-height:44px}
+}
+@media(max-width:400px){
+ html[data-theme=education] #app[data-layout=showroom] .project-row{flex-wrap:wrap}
+ html[data-theme=education] #app[data-layout=showroom] .project-row .project-item{flex-basis:calc(100% - 32px)}
+ html[data-theme=education] #app[data-layout=showroom] .project-row-actions{margin-left:auto}
+ html[data-theme=education] #sidebar>.library-manage{flex-wrap:wrap;gap:8px}
+}
+#app[data-layout=showroom] .project-ordering{flex-wrap:wrap}
+#app[data-layout=showroom] .project-ordering .project-item{flex-basis:100%}
+.project-order-controls{margin-left:auto}
+
+/* Work tools: browse first, creation and provenance on demand. */
+html[data-theme=education] #workbench-tools .version-entry{display:flex;align-items:center;gap:12px;width:100%;text-align:left;white-space:normal;padding:10px 8px;border:0;border-radius:8px;background:transparent;color:var(--ink);min-height:64px}
+html[data-theme=education] #workbench-tools .version-entry[aria-pressed=true]{background:#edf2e7}
+#workbench-tools .version-entry img{width:52px;height:52px;object-fit:cover;border-radius:6px;flex:none}
+#workbench-tools .version-entry span{min-width:0;display:grid;gap:4px}
+#workbench-tools .version-entry strong{font-size:13px;font-weight:500}
+#workbench-tools .version-entry small{font-size:11px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
+#workbench-tools #version-list{max-height:260px;overflow:auto}
+#workbench-tools #version-context,#workbench-tools #tools-feedback{font-size:12px;line-height:1.7;color:var(--muted);margin:8px 0}
+#workbench-tools #btn-save-frame{display:flex;align-items:center;gap:10px;width:100%;padding:12px 5px;border:0;background:transparent;color:var(--ink);text-align:left;min-height:44px}
+#btn-save-frame svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4}
+#btn-save-frame small{margin-left:auto;color:var(--muted)}
+#workbench-tools .touch-scene-help{display:none}
+@media(pointer:coarse){#workbench-tools .touch-scene-help{display:block}#workbench-tools .desktop-scene-help{display:none}}
+html[data-theme=education] #workbench-tools details summary{min-height:44px}
+
+html[data-theme=education] #workbench-tools #draft-notice{color:var(--muted);font-size:12px;line-height:1.7}
+html[data-theme=education] #workbench-tools .tool-quick-action [data-button-label]{white-space:nowrap}
+/* Generation and outpainting share a quiet, task-specific settings surface. */
+html[data-theme=education] :is(#generation-dialog,#expansion-dialog){width:min(720px,calc(100% - 32px));max-width:720px;max-height:calc(100dvh - 32px);overflow:auto;padding:28px;color:var(--ink);background:#fffefa;border-radius:16px}
+html[data-theme=education] :is(#generation-dialog,#expansion-dialog) .dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px}
+.settings-intro{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 24px}
+html[data-theme=education] #generation-dialog .generation-layout{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+html[data-theme=education] #generation-dialog .generation-fields{gap:24px}
+html[data-theme=education] #generation-dialog legend{font-size:14px;margin-bottom:10px}
+html[data-theme=education] #generation-dialog .generation-options{padding:4px;gap:4px}
+html[data-theme=education] #generation-dialog .generation-options button{min-height:46px;padding:10px 6px;border:1px solid transparent;line-height:1.5}
+html[data-theme=education] #generation-dialog .generation-options button[aria-pressed=true]{border-color:#aebfa9;box-shadow:none}
+#generation-dialog .generation-options small{display:block;font-size:11px;font-weight:400;margin-top:3px}
+html[data-theme=education] #generation-dialog .generation-example{padding:16px;align-self:start;background:#f5f6ef}
+.generation-example-heading{font-size:13px;color:var(--ink);margin-bottom:12px}
+html[data-theme=education] #generation-dialog .generation-example-frame{height:190px;padding:0;border:0;background:transparent}
+#generation-frame{width:100%;max-width:190px;border:1px solid #9eb39c;background:#e7edde;display:grid;place-items:center;color:var(--forest);transition:aspect-ratio .18s ease}
+#generation-summary{font-size:12px;line-height:1.8;margin-top:18px;color:var(--ink)}
+html[data-theme=education] #generation-dialog .generation-footer{margin-top:24px;border-color:var(--line)}
+html[data-theme=education] #expansion-dialog{max-width:640px}
+.expansion-preview{margin:0 0 24px}
+#expansion-frame{display:grid;align-items:stretch;overflow:hidden;max-width:100%;border:1px solid var(--line);background:#edf2e7}
+#expansion-frame img{display:block;width:100%;min-width:0;height:auto;max-height:330px;object-fit:contain;background:#fffefa}
+.expansion-side{display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-size:12px;letter-spacing:2px;color:#52694f;border-inline:1px dashed #a1b39a}
+.expansion-preview figcaption{margin-top:10px;color:var(--muted);font-size:12px;line-height:1.7}
+html[data-theme=education] #expansion-dialog .image-expansion{border:0;padding:0;font-size:14px}
+#expansion-dialog #expansion-options{padding:0}
+html[data-theme=education] #expansion-dialog #expansion-options p{opacity:1;font-size:12px;color:var(--muted);line-height:1.8}
+html[data-theme=education] #expansion-dialog #btn-expand-image{background:var(--forest);color:white;min-height:44px;font-size:14px;margin-top:18px}
+#expansion-dialog input[type=range]{accent-color:var(--forest);min-height:32px}
+html[data-theme=education] #workbench-tools #btn-open-expansion{display:flex;align-items:center;gap:10px;padding:12px 5px;min-height:44px;width:100%;background:transparent;color:var(--ink);border:0}
+#btn-open-expansion svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4}
+@media(max-width:650px){html[data-theme=education] :is(#generation-dialog,#expansion-dialog){padding:20px;max-height:calc(100dvh - 24px)}html[data-theme=education] #generation-dialog .generation-layout{grid-template-columns:1fr;gap:18px}html[data-theme=education] #generation-dialog .generation-example{grid-row:auto;display:none}html[data-theme=education] #generation-dialog .generation-fields{gap:18px}.settings-intro{margin-bottom:20px}.generation-footer{align-items:flex-start}.generation-footer small{max-width:60%}#expansion-frame img{max-height:280px}}
+@media(prefers-reduced-motion:reduce){#generation-frame{transition:none}}
+#generation-dialog #more-aspects{margin-top:12px;font-size:12px;color:var(--muted)}
+#generation-dialog #more-aspects summary{cursor:pointer;min-height:32px;padding:6px 0}
+#generation-dialog #more-aspects .generation-options{margin:4px 0 10px}
+#generation-dialog .aspect-explanation{font-size:12px;color:var(--muted);line-height:1.7;margin-top:10px}
+html[data-theme=education] #generation-dialog .aspect-purpose-options{flex-direction:column;background:transparent;padding:0;gap:6px}
+html[data-theme=education] #generation-dialog .aspect-purpose-options button{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:#f5f6ef;padding:10px 12px}
+html[data-theme=education] #generation-dialog .aspect-purpose-options button small{margin:0}
+html[data-theme=education] #generation-dialog .aspect-purpose-options button[aria-pressed=true]{background:#eaf0e2;border-color:#aebfa9}
+html[data-theme=education] #generation-dialog .aspect-purpose-options button{flex-direction:row;min-height:46px}
+
+/* Show composition through the actual work rather than an empty aspect box. */
+html[data-theme=education] #generation-dialog .generation-example-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#generation-preview-source{font-size:11px;color:var(--muted);font-weight:400}
+html[data-theme=education] #generation-dialog .generation-example-frame{height:230px;overflow:hidden}
+#generation-frame{position:relative;max-width:100%;overflow:hidden;border:0;border-radius:6px;display:block}
+#generation-scene-reference{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+html[data-theme=education] #generation-dialog #generation-preview-label{margin:10px 0;font-size:12px;color:var(--ink)}
+@media(max-width:650px){html[data-theme=education] #generation-dialog .generation-example{display:block;grid-row:1;padding:12px}html[data-theme=education] #generation-dialog .generation-example-frame{height:150px}#generation-frame{max-width:150px;margin:auto}html[data-theme=education] #generation-dialog #generation-summary{display:none}}
+html[data-theme=education] #generation-dialog .generation-example{position:sticky;top:0}
+html[data-theme=education] #generation-dialog .generation-example-heading{align-items:flex-start;flex-wrap:wrap}
+#generation-frame.example-zoom #generation-scene-reference{transform:scale(2);transform-origin:center}
+#example-loading{font-size:12px;color:var(--muted);line-height:1.6;margin:8px 0}
+.example-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+html[data-theme=education] #generation-dialog .example-actions button{min-height:38px;padding:7px 9px;border:1px solid var(--line);background:transparent;color:var(--forest);font-size:12px}
+html[data-theme=education] #generation-dialog .example-actions button[aria-pressed=true]{background:#eaf0e2}
+@media(max-width:650px){html[data-theme=education] #generation-dialog .generation-example{position:static}}
+html[data-theme=education] #generation-dialog{width:min(900px,calc(100% - 32px));max-width:900px}
+html[data-theme=education] #generation-dialog .generation-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+html[data-theme=education] #generation-dialog .generation-example-frame{height:360px}
+#generation-frame{width:min(100%,calc(360px * var(--example-aspect,1)));max-width:100%;margin:auto}
+@media(max-width:650px){html[data-theme=education] #generation-dialog .generation-layout{grid-template-columns:1fr}html[data-theme=education] #generation-dialog .generation-example-frame{height:190px}#generation-frame{width:min(100%,calc(190px * var(--example-aspect,1)))}}
+/* Secondary gallery controls recede until directly addressed with a pointer. */
+@media (hover:hover) and (pointer:fine) {
+ html[data-theme=education] #spaces-exhibition .spaces-navigation :is(#spaces-delete,#spaces-play) {
+  opacity:.24;filter:blur(1px);transition:opacity 180ms ease-out,filter 180ms ease-out,color 180ms ease-out;
+ }
+ html[data-theme=education] #spaces-exhibition .spaces-navigation :is(#spaces-delete,#spaces-play):is(:hover,:focus-visible):not(:disabled) {
+  opacity:1;filter:none;
+ }
+}
+@media (prefers-reduced-motion:reduce) {
+ html[data-theme=education] #spaces-exhibition .spaces-navigation :is(#spaces-delete,#spaces-play) {transition:none}
+}
+/* Keep the approved icons; enlarge only their mobile interaction areas. */
+@media (max-width:650px), (pointer:coarse) {
+ html[data-theme=education] .spaces-navigation #spaces-play,
+ html[data-theme=education] .spaces-navigation #spaces-delete {min-width:44px;min-height:44px}
+ html[data-theme=education] #btn-project-name {min-height:44px}
+ html[data-theme=education] #topbar .brand {min-width:44px;min-height:44px}
+}
+@media(max-width:650px){
+ html[data-theme=education] #assistant-host[data-layout=showroom] #assistant{bottom:var(--keyboard-height,0px);height:min(720px,calc(var(--usable-height,100dvh) - 20px));max-height:calc(var(--usable-height,100dvh) - 20px)}
+ html[data-theme=education] #assistant :is(input,textarea){font-size:16px}
+ html[data-theme=education] #assistant .composer{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+}
+

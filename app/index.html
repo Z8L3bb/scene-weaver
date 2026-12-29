@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <script>
+    // Stay available even when the application module cannot be downloaded.
+    (() => {
+      function recover() {
+        if (!document.body) { document.addEventListener('DOMContentLoaded', recover, { once: true }); return; }
+        if (document.getElementById('page-load-recovery')) return;
+        const dialog = document.createElement('dialog');
+        dialog.id = 'page-load-recovery'; dialog.setAttribute('aria-labelledby', 'page-load-recovery-title');
+        dialog.style.cssText = 'box-sizing:border-box;width:min(420px,calc(100vw - 40px));padding:28px;border:1px solid #b6c4b9;border-radius:12px;background:#f7f6f1;color:#25392e;font:16px/1.7 system-ui';
+        const title = document.createElement('h2'); title.id = 'page-load-recovery-title'; title.textContent = '页面加载中断'; title.style.cssText = 'margin:0 0 12px;font-size:22px';
+        const text = document.createElement('p'); text.textContent = '部分页面内容暂时没能加载。作品仍保留，重新加载后可继续。'; text.style.margin = '0 0 20px';
+        const retry = document.createElement('button'); retry.textContent = '重新加载'; retry.type = 'button';
+        retry.style.cssText = 'min-height:44px;padding:8px 20px;border:0;border-radius:6px;background:#215c47;color:white;font:inherit;cursor:pointer';
+        retry.onclick = () => location.reload(); dialog.oncancel = event => event.preventDefault();
+        dialog.append(title, text, retry); document.body.append(dialog); dialog.showModal(); retry.focus();
+      }
+      window.addEventListener('error', event => {
+        if (event.target instanceof HTMLScriptElement && event.target.type === 'module') recover();
+      }, true);
+      window.addEventListener('vite:preloadError', recover);
+    })();
+  </script>
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="/src/assets/scene-weaver-mark.svg" />
+  <title>Scene Weaver · 场景查看</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #0b0f14; color: #e8edf5; font-family: system-ui, sans-serif; }
+    #viewer { position: fixed; inset: 0; }
+    #hud, #panel { position: fixed; top: 16px; padding: 12px 16px; background: rgba(11,15,20,.9); border: 1px solid #263344; border-radius: 12px; font-size: 13px; max-width: min(340px, 46vw); }
+    #hud { left: 16px; line-height: 1.8; }
+    #panel { right: 16px; display: grid; gap: 10px; }
+    #status { color: #a8c9ee; }
+    a { color: #9dccff; }
+    button, select { background: #233242; color: #e8edf5; border: 1px solid #344b65; border-radius: 7px; padding: 7px 10px; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: default; }
+    .buttons { display: flex; gap: 7px; flex-wrap: wrap; }
+    .hint { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); padding: 8px 14px; border-radius: 8px; background: rgba(11,15,20,.85); color: #a4b8cf; font-size: 12px; width: max-content; max-width: calc(100% - 24px); line-height: 1.7; }
+    #render-size { color: #a4b8cf; font-size: 12px; font-variant-numeric: tabular-nums; }
+    #viewer canvas:focus-visible { outline: 2px solid #9dccff; outline-offset: -2px; }
+    :is(button,select,a):focus-visible { outline: 2px solid #9dccff; outline-offset: 3px; }
+    #status { overflow-wrap: anywhere; }
+    #btn-retry { margin-top: 8px; }
+    .touch-hint { display: none; }
+    @media (pointer: coarse) {
+      .desktop-hint { display: none; }
+      .touch-hint { display: inline; }
+      button, select { min-height: 44px; }
+    }
+    @media (max-width: 400px) {
+      #hud, #panel { padding: 10px; max-width: calc(50vw - 20px); }
+      #panel select { width: 100%; min-width: 0; }
+    }
+    #source-preview { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0b0f14; pointer-events: none; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="viewer"></div>
+  <img id="source-preview" alt="生成场景的原始图片" hidden />
+  <div id="hud"><strong>Scene Weaver · 场景查看</strong><br /><span id="status" role="status">正在读取场景…</span><br /><a href="/chat?intro=0">返回作品集</a><br /><button id="btn-retry" hidden>重新加载场景</button></div>
+  <div id="panel">
+    <div class="buttons"><button id="btn-reset" disabled>原始视角</button><button id="btn-preview" disabled>微移预览</button><button id="btn-source" disabled>对照原图</button></div>
+    <label>观察方式 <select id="navigation" title="切换观察方式会回到原始视角"><option value="orbit">环绕</option><option value="look">原地转头</option></select></label>
+    <label>显示分辨率 <select id="resolution"><option value="2">200%</option><option value="1.5" selected>150%</option><option value="1">完整</option><option value="0.75">75%</option><option value="0.5">50%（省资源）</option></select></label>
+    <span id="render-size" title="实际绘制像素；提高分辨率会增加显卡负载"></span>
+  </div>
+  <div class="hint"><span class="desktop-hint">拖动观察 · 右键平移 · 滚轮前后 · Shift＋滚轮缩放<br />点击画布后 WASD 移动，QE 升降。</span><span class="touch-hint">单指拖动观察方向，点击“原始视角”回正。<br />“微移预览”可自动观察附近视角。</span>源图外的区域可能缺失。</div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
